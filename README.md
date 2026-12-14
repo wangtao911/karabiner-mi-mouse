@@ -1,7 +1,11 @@
 # Mi Mouse gestures for Karabiner-Elements
 
+English | [简体中文](README.zh-CN.md)
+
 Turn the middle button of a Xiaomi ("Mi") mouse into a three-way gesture button, and keep two extra
 buttons useful. Everything is plain `karabiner.json` complex modifications — no helper app, no daemon.
+
+![Button map](docs/mouse-buttons.en.svg)
 
 | Gesture on **button3** (middle click) | Output | When it fires |
 | --- | --- | --- |

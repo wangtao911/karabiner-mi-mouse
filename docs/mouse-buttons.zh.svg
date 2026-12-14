@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="650" viewBox="0 0 1180 650" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">小米鼠标按键映射</title>
+  <desc id="dsc">鼠标俯视图。中键（滚轮）是三档手势键：单击是中键，快速双击是回车，按住是语音输入键。两个侧键分别打开截图工具条和调度中心。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; fill: #1f2328; }
+    .body { fill: #eef1f4; stroke: #c6ced6; stroke-width: 3; }
+    .btn { fill: #ffffff; }
+    .seam { stroke: #c6ced6; stroke-width: 2; }
+    .wheel { fill: #0969da; }
+    .ridge { stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; opacity: .75; }
+    .badge { fill: #0969da; }
+    .badgeText { fill: #ffffff; font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .lead { stroke: #0969da; stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .h { font-size: 21px; font-weight: 700; }
+    .k { font-size: 19px; font-weight: 600; }
+    .v { font-size: 19px; fill: #0969da; font-weight: 600; }
+    .n { font-size: 15px; fill: #57606a; }
+    .divider { stroke: #eaeef2; stroke-width: 2; }
+  </style>
+  <rect width="1180" height="650" fill="#ffffff"/>
+  <defs><clipPath id="body"><path d="M300 76 C350 76 384 108 390 168 L396 400 C400 470 386 520 366 548 C348 570 326 580 300 580 C274 580 252 570 234 548 C214 520 200 470 204 400 L210 168 C216 108 250 76 300 76 Z"/></clipPath></defs>
+  <path class="body" d="M300 76 C350 76 384 108 390 168 L396 400 C400 470 386 520 366 548 C348 570 326 580 300 580 C274 580 252 570 234 548 C214 520 200 470 204 400 L210 168 C216 108 250 76 300 76 Z"/>
+  <g clip-path="url(#body)">
+    <rect class="btn" x="180" y="70" width="120" height="180"/>
+    <rect class="btn" x="300" y="70" width="130" height="180"/>
+  </g>
+  <line class="seam" x1="300" y1="76" x2="300" y2="250"/>
+  <line class="seam" x1="206" y1="250" x2="394" y2="250"/>
+  <rect class="wheel" x="279" y="120" width="42" height="96" rx="16"/>
+  <line class="ridge" x1="288" y1="144" x2="312" y2="144"/>
+  <line class="ridge" x1="288" y1="168" x2="312" y2="168"/>
+  <line class="ridge" x1="288" y1="192" x2="312" y2="192"/>
+  <rect class="btn" x="180" y="286" width="40" height="54" rx="12" stroke="#c6ced6" stroke-width="2"/>
+  <rect class="btn" x="180" y="356" width="40" height="54" rx="12" stroke="#c6ced6" stroke-width="2"/>
+  <path class="lead" d="M321 168 L436 168"/>
+<circle class="badge" cx="452" cy="168" r="17"/><text class="badgeText" x="452" y="168">3</text>
+  <path class="lead" d="M180 313 L164 313"/>
+<circle class="badge" cx="148" cy="313" r="17"/><text class="badgeText" x="148" y="313">4</text>
+  <path class="lead" d="M180 383 L164 383"/>
+<circle class="badge" cx="148" cy="383" r="17"/><text class="badgeText" x="148" y="383">5</text>
+<circle class="badge" cx="512" cy="143" r="15"/><text class="badgeText" x="512" y="143">3</text>
+  <text class="h" x="538" y="150">中键（滚轮）</text>
+  <text class="k" x="500" y="200">单击</text>
+  <text class="v" x="700" y="200">→ 鼠标中键（250 毫秒后发出）</text>
+  <text class="k" x="500" y="242">双击</text>
+  <text class="v" x="700" y="242">→ 回车 Return</text>
+  <text class="k" x="500" y="284">长按 ≥ 500 毫秒</text>
+  <text class="v" x="700" y="284">→ 语音输入（右 Command）</text>
+  <text class="n" x="500" y="322">单击要等双击窗口关闭才发出——三个动作挤在一个键上的代价。</text>
+  <line class="divider" x1="500" y1="352" x2="1130" y2="352"/>
+<circle class="badge" cx="512" cy="397" r="15"/><text class="badgeText" x="512" y="397">4</text>
+  <text class="h" x="538" y="404">侧键（拇指键）</text>
+  <text class="v" x="700" y="404">→ ⇧⌘5  截图工具条</text>
+  <line class="divider" x1="500" y1="450" x2="1130" y2="450"/>
+<circle class="badge" cx="512" cy="495" r="15"/><text class="badgeText" x="512" y="495">5</text>
+  <text class="h" x="538" y="502">侧键（拇指键）</text>
+  <text class="v" x="700" y="502">→ 调度中心 Mission Control</text>
+  <text class="n" x="500" y="566">编号以 Karabiner-EventViewer 显示的 button 序号为准。</text>
+  <text class="n" x="500" y="592">三个阈值都在 parameters 里可调，规则本身不含硬编码数值。</text>
+</svg>
