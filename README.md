@@ -19,10 +19,10 @@ Other buttons:
 
 ## Install
 
-**1. One-click import** (replace `OWNER/REPO` with this repository):
+**1. One-click import**:
 
 ```
-karabiner://karabiner/assets/complex_modifications/import?url=https://raw.githubusercontent.com/OWNER/REPO/main/complex_modifications/mi-mouse.json
+karabiner://karabiner/assets/complex_modifications/import?url=https://raw.githubusercontent.com/wangtao911/karabiner-mi-mouse/main/complex_modifications/mi-mouse.json
 ```
 
 **2. Manual import** — copy `complex_modifications/mi-mouse.json` into
