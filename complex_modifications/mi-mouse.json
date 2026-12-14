@@ -1,0 +1,244 @@
+{
+  "title": "Mi Mouse (0x2717:0x5091)",
+  "rules": [
+    {
+      "description": "Mi mouse (0x2717:0x5091)",
+      "description_notes": [
+        "- vendor 0x2717 / product 0x5091: USB receiver 20625, Bluetooth DMMS2 20626 (both identifiers listed in each rule)",
+        "- Requires both devices enabled on the Devices tab (ignore = false), otherwise nothing fires",
+        "- button3 (middle, scroll wheel click)",
+        "  · single click (release within 250 ms) -> middle click, emitted at 250 ms (the double-click window)",
+        "  · quick double click (2nd press within 250 ms of 1st press) -> return_or_enter on the 2nd press down",
+        "  · hold >= 500 ms -> right_command (voice input)",
+        "  · release between 250 ms and 500 ms -> treated as a single click, emitted on release",
+        "  · state variables: mi_b3_window = double-click window open, mi_b3_up = first click already released, mi_b3_dbl = 2nd click consumed as enter",
+        "- button4 -> left_shift + left_command + 5 (macOS screenshot toolbar)",
+        "- button5 -> apple_vendor_keyboard_key_code mission_control (Mission Control)"
+      ],
+      "manipulators": [
+        {
+          "conditions": [
+            {
+              "identifiers": [
+                {
+                  "product_id": 20625,
+                  "vendor_id": 10007
+                },
+                {
+                  "product_id": 20626,
+                  "vendor_id": 10007
+                }
+              ],
+              "type": "device_if"
+            }
+          ],
+          "description": "button3: click = middle click / double click = return_or_enter / hold >= 500 ms = right_command",
+          "from": {
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            },
+            "pointing_button": "button3"
+          },
+          "parameters": {
+            "basic.to_delayed_action_delay_milliseconds": 250,
+            "basic.to_if_alone_timeout_milliseconds": 500,
+            "basic.to_if_held_down_threshold_milliseconds": 500
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "mi_b3_window",
+                "value": 1
+              }
+            },
+            {
+              "set_variable": {
+                "name": "mi_b3_up",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "mi_b3_dbl",
+                "value": 0
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "name": "mi_b3_window",
+                  "type": "variable_if",
+                  "value": 1
+                }
+              ],
+              "set_variable": {
+                "name": "mi_b3_window",
+                "value": 0
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "name": "mi_b3_window",
+                  "type": "variable_if",
+                  "value": 1
+                }
+              ],
+              "set_variable": {
+                "name": "mi_b3_dbl",
+                "value": 1
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "name": "mi_b3_window",
+                  "type": "variable_if",
+                  "value": 1
+                }
+              ],
+              "key_code": "return_or_enter"
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_invoked": [
+              {
+                "conditions": [
+                  {
+                    "name": "mi_b3_window",
+                    "type": "variable_if",
+                    "value": 1
+                  },
+                  {
+                    "name": "mi_b3_up",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "pointing_button": "button3"
+              },
+              {
+                "set_variable": {
+                  "name": "mi_b3_window",
+                  "value": 0
+                }
+              }
+            ]
+          },
+          "to_if_alone": [
+            {
+              "set_variable": {
+                "name": "mi_b3_up",
+                "value": 1
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "name": "mi_b3_window",
+                  "type": "variable_if",
+                  "value": 0
+                },
+                {
+                  "name": "mi_b3_dbl",
+                  "type": "variable_unless",
+                  "value": 1
+                }
+              ],
+              "pointing_button": "button3"
+            },
+            {
+              "set_variable": {
+                "name": "mi_b3_dbl",
+                "value": 0
+              }
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "conditions": [
+                {
+                  "name": "mi_b3_dbl",
+                  "type": "variable_unless",
+                  "value": 1
+                }
+              ],
+              "key_code": "right_command"
+            }
+          ],
+          "type": "basic"
+        },
+        {
+          "conditions": [
+            {
+              "identifiers": [
+                {
+                  "product_id": 20625,
+                  "vendor_id": 10007
+                },
+                {
+                  "product_id": 20626,
+                  "vendor_id": 10007
+                }
+              ],
+              "type": "device_if"
+            }
+          ],
+          "description": "button4: left_shift + left_command + 5 (screenshot toolbar)",
+          "from": {
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            },
+            "pointing_button": "button4"
+          },
+          "to": [
+            {
+              "key_code": "5",
+              "modifiers": [
+                "left_shift",
+                "left_command"
+              ]
+            }
+          ],
+          "type": "basic"
+        },
+        {
+          "conditions": [
+            {
+              "identifiers": [
+                {
+                  "product_id": 20625,
+                  "vendor_id": 10007
+                },
+                {
+                  "product_id": 20626,
+                  "vendor_id": 10007
+                }
+              ],
+              "type": "device_if"
+            }
+          ],
+          "description": "button5: Mission Control",
+          "from": {
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            },
+            "pointing_button": "button5"
+          },
+          "to": [
+            {
+              "apple_vendor_keyboard_key_code": "mission_control"
+            }
+          ],
+          "type": "basic"
+        }
+      ]
+    }
+  ]
+}

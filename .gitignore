@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.bak
+karabiner.json
+karabiner.json.before-*
