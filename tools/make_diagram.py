@@ -133,10 +133,11 @@ def build(lang):
         # leaders + badges
         '  <path class="lead" d="M321 168 L436 168"/>',
         badge(452, 168, "3"),
+        # front thumb button is button5, rear one is button4 (verified on the device)
         '  <path class="lead" d="M180 313 L164 313"/>',
-        badge(148, 313, "4"),
+        badge(148, 313, "5"),
         '  <path class="lead" d="M180 383 L164 383"/>',
-        badge(148, 383, "5"),
+        badge(148, 383, "4"),
         # panel
         badge(512, HEAD3_Y - 7, "3", 15),
         f'  <text class="h" x="538" y="{HEAD3_Y}">{escape(t["h3"])}</text>',

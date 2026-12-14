@@ -35,9 +35,9 @@
   <path class="lead" d="M321 168 L436 168"/>
 <circle class="badge" cx="452" cy="168" r="17"/><text class="badgeText" x="452" y="168">3</text>
   <path class="lead" d="M180 313 L164 313"/>
-<circle class="badge" cx="148" cy="313" r="17"/><text class="badgeText" x="148" y="313">4</text>
+<circle class="badge" cx="148" cy="313" r="17"/><text class="badgeText" x="148" y="313">5</text>
   <path class="lead" d="M180 383 L164 383"/>
-<circle class="badge" cx="148" cy="383" r="17"/><text class="badgeText" x="148" y="383">5</text>
+<circle class="badge" cx="148" cy="383" r="17"/><text class="badgeText" x="148" y="383">4</text>
 <circle class="badge" cx="512" cy="143" r="15"/><text class="badgeText" x="512" y="143">3</text>
   <text class="h" x="538" y="150">中键（滚轮）</text>
   <text class="k" x="500" y="200">单击</text>
