@@ -5,8 +5,6 @@
 把小米鼠标的中键变成一个三档手势键，并让另外两个按键继续有用。全部是纯 `karabiner.json`
 复杂改键——不需要辅助 App，也没有常驻进程。
 
-![按键映射](docs/mouse-buttons.zh.svg)
-
 | **中键（button3）** 上的手势 | 输出 | 触发时机 |
 | --- | --- | --- |
 | 单击（250 毫秒内松开） | 鼠标中键 | 按下后 250 毫秒 |
@@ -119,7 +117,7 @@ python3 tests/simulate_gestures.py --timeline 0:down,80:up,200:down,260:up   # -
 要检查实际输出，用 Karabiner-EventViewer，它能看到 `return_or_enter`、`right_command` 和
 `pointing_button button3` 这些事件。
 
-图示由 `tools/make_diagram.py`（矢量示意）和 `tools/make_photo_figure.py`（实物标注，需要 Pillow）生成，改了文案重跑即可。
+图示由 `tools/make_photo_figure.py`（实物标注，需要 Pillow）生成，改了文案重跑即可。
 
 ## 测试环境
 

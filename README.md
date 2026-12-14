@@ -5,8 +5,6 @@ English | [简体中文](README.zh-CN.md)
 Turn the middle button of a Xiaomi ("Mi") mouse into a three-way gesture button, and keep two extra
 buttons useful. Everything is plain `karabiner.json` complex modifications — no helper app, no daemon.
 
-![Button map](docs/mouse-buttons.en.svg)
-
 | Gesture on **button3** (middle click) | Output | When it fires |
 | --- | --- | --- |
 | Single click (released within 250 ms) | middle click | at 250 ms after the press |
@@ -134,8 +132,7 @@ python3 tests/simulate_gestures.py --timeline 0:down,80:up,200:down,260:up   # -
 For output-level checking use Karabiner-EventViewer (it shows the emitted `return_or_enter`, `right_command`
 and `pointing_button button3` events).
 
-The figures are generated: `tools/make_diagram.py` (schematics) and `tools/make_photo_figure.py`
-(annotated photo, needs Pillow).
+The figure is generated: `tools/make_photo_figure.py` (annotated photo, needs Pillow).
 
 ## Tested on
 
