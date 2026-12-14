@@ -21,6 +21,10 @@
 | button4 | `left_shift` + `left_command` + `5`（macOS 截图工具条） |
 | button5 | `mission_control` |
 
+按键在实物上的位置：
+
+![实物标注](docs/img/mouse-buttons-photo.zh.png)
+
 ## 安装
 
 **1. 一键导入**：
@@ -93,7 +97,7 @@ python3 tests/simulate_gestures.py --timeline 0:down,80:up,200:down,260:up   # -
 要检查实际输出，用 Karabiner-EventViewer，它能看到 `return_or_enter`、`right_command` 和
 `pointing_button button3` 这些事件。
 
-图示由 `tools/make_diagram.py` 生成（`docs/mouse-buttons.{en,zh}.svg`），改了文案重跑即可。
+图示由 `tools/make_diagram.py`（矢量示意）和 `tools/make_photo_figure.py`（实物标注，需要 Pillow）生成，改了文案重跑即可。
 
 ## 测试环境
 

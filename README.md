@@ -21,6 +21,10 @@ Other buttons:
 | button4 | `left_shift` + `left_command` + `5` (macOS screenshot toolbar) |
 | button5 | `mission_control` |
 
+Where the buttons sit on the actual device:
+
+![Annotated photo of the mouse](docs/img/mouse-buttons-photo.en.png)
+
 ## Install
 
 **1. One-click import**:
@@ -101,6 +105,9 @@ python3 tests/simulate_gestures.py --timeline 0:down,80:up,200:down,260:up   # -
 
 For output-level checking use Karabiner-EventViewer (it shows the emitted `return_or_enter`, `right_command`
 and `pointing_button button3` events).
+
+The figures are generated: `tools/make_diagram.py` (schematics) and `tools/make_photo_figure.py`
+(annotated photo, needs Pillow).
 
 ## Tested on
 
