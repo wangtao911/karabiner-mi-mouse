@@ -27,14 +27,14 @@ MUTED = (87, 96, 106)
 # (2234x1234); they are scaled to whatever PHOTO_W the output uses.
 ANCHOR_W = 2234
 WHEEL = (560, 300)
-BTN_REAR = (1400, 592)
-BTN_FRONT = (1070, 700)
+BTN_B4 = (1400, 592)    # rear thumb button — button4 -> screenshot toolbar
+BTN_B5 = (1070, 700)    # front thumb button — button5 -> Mission Control
 
 TEXT = {
     "en": {
         "head": "Mi mouse  0x2717:0x5091",
         "h3": "Middle button (wheel)",
-        "s3": ["click → middle click (250 ms later)",
+        "s3": ["single click → middle click (250 ms later)",
                "double click → Return",
                "hold → voice input (right Command)"],
         "h4": "Side button 1",
@@ -42,7 +42,7 @@ TEXT = {
         "h5": "Side button 2",
         "s5": ["→ Mission Control"],
         "foot": ["Button ids follow Karabiner-EventViewer.",
-                 "If 4 and 5 are swapped, swap the two rules."],
+                 "All three thresholds live in parameters."],
     },
     "zh": {
         "head": "小米鼠标  0x2717:0x5091",
@@ -54,8 +54,8 @@ TEXT = {
         "s4": ["→ Shift+Cmd+5 截图工具条"],
         "h5": "侧键 2",
         "s5": ["→ 调度中心 Mission Control"],
-        "foot": ["编号以 Karabiner-EventViewer 的 button 序号为准；",
-                 "两个侧键若与图示相反，对调两条规则即可。"],
+        "foot": ["编号以 Karabiner-EventViewer 显示的 button 序号为准。",
+                 "三个阈值都在 parameters 里可调。"],
     },
 }
 
@@ -93,12 +93,12 @@ def draw_figure(lang):
         d.text((cx - tw / 2, cy - r + 1), num, font=F_NUM, fill="white")
 
     x0 = photo.width
-    lanes = {"3": round(150 * s), "5": round(600 * s), "4": round(760 * s)}
+    lanes = {"3": round(150 * s), "4": round(600 * s), "5": round(760 * s)}
 
     # leaders: elbow from the part, then straight into the label block
     leader([pt(WHEEL), (pt(WHEEL)[0], lanes["3"]), (x0 - 6, lanes["3"])], pt(WHEEL))
-    leader([pt(BTN_REAR), (x0 - 6, pt(BTN_REAR)[1])], pt(BTN_REAR))
-    leader([pt(BTN_FRONT), (pt(BTN_FRONT)[0], lanes["4"]), (x0 - 6, lanes["4"])], pt(BTN_FRONT))
+    leader([pt(BTN_B4), (x0 - 6, pt(BTN_B4)[1])], pt(BTN_B4))
+    leader([pt(BTN_B5), (pt(BTN_B5)[0], lanes["5"]), (x0 - 6, lanes["5"])], pt(BTN_B5))
 
     d.text((x0 + 46, 46), t["head"], font=F_SMALL, fill=MUTED)
 
@@ -110,8 +110,8 @@ def draw_figure(lang):
                    fill=ACCENT if i == 0 else MUTED)
 
     block(lanes["3"], "3", t["h3"], t["s3"])
-    block(pt(BTN_REAR)[1] - 4, "5", t["h5"], t["s5"])
-    block(lanes["4"], "4", t["h4"], t["s4"])
+    block(pt(BTN_B4)[1] - 4, "4", t["h4"], t["s4"])
+    block(lanes["5"], "5", t["h5"], t["s5"])
 
     for i, line in enumerate(t["foot"]):
         d.text((x0 + 46, H - 62 + i * 23), line, font=F_SMALL, fill=MUTED)
