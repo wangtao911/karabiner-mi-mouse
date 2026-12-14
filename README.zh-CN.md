@@ -56,6 +56,28 @@ karabiner://karabiner/assets/complex_modifications/import?url=https://raw.github
 两个 500 **要相等**。如果 `to_if_alone_timeout` 比长按阈值小，松开时间落在这两个值之间就什么都不发（死区）。
 双击打不快就把 250 调大，代价是单击也更慢。
 
+## 换成别的鼠标
+
+规则本身和硬件无关，跟这台机器绑定的只有三处：设备匹配、按键编号、阈值。
+
+- **最省事的办法：删掉 `device_if` 条件。** 这条规则靠 `conditions` 里的 `device_if` 限定设备——把整个
+  `conditions` 数组删掉，规则就对所有指向设备生效，跟着任何一只鼠标走。代价是你若同时接了第二只鼠标，
+  它也会被一起改掉。
+- **只想对某一只生效**：把 `device_if` 里 `identifiers` 的 `vendor_id` / `product_id` 换成目标鼠标的。Karabiner-EventViewer
+  的 Devices 页能看到每台设备的 vendor id 和 product id；同一只鼠标走 USB 接收器和蓝牙时编号常常不同，
+  所以这里放了一条 `20625`、一条 `20626`——你的鼠标有两种连接方式，就照着再加一条。
+- **换手势键**：把所有 `pointing_button button3` 换成你要用的编号。按下按键时 EventViewer 会直接告诉你它是
+  `button4`、`button5` 还是更靠后的编号；滚轮的左右倾一般是 `button6` / `button7`。注意 `from`、
+  `to_delayed_action`（发出的中键）和 `to_if_alone`（慢单击时发出的中键）这三处要一起换，漏一处就变成
+  「按新键、吐出旧键」。
+- **没有中键的鼠标**（Magic Mouse、触控板之类）：把 `from` 换成 `key_code`，比如某个修饰键或 `fn`。整套状态机
+  不变，只是「单击 / 双击 / 长按」作用在键盘事件上。
+- **阈值按手感重调**：DPI 高的鼠标 250 毫秒可能偏长，可以降到 180–200；手慢就加到 300。长按 500 觉得容易误触
+  就 600。**两个 500 必须相等**，否则两者之间会出现什么都不发的死区；而单击延迟永远等于双击窗口那个数。
+- **改完顺手改 `description`**：现在写的是这台小米鼠标，换了设备后 `description` 和 `description_notes`
+  一起改，否则过几个月自己在 Complex Modifications 列表里会认不出来。
+- 如果新鼠标的侧键出厂就是「后退 / 前进」，改成别的功能后浏览器里不再后退——这是预期行为，不是故障。
+
 ## 原理
 
 Karabiner-Elements 既没有“按住 N 毫秒后松开”的钩子，也无法在第一次按下时知道后面还有没有第二下。

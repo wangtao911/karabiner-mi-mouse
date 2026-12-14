@@ -58,6 +58,34 @@ Keep the two 500s **equal**. If `to_if_alone_timeout` is smaller than the held-d
 between the two values produces nothing at all (the dead zone). Raise the 250 if your double clicks are
 slow; that also makes single clicks laggier.
 
+## Using it with another mouse
+
+The rule is hardware-agnostic; only three things are tied to this machine: the device match, the button
+numbers, and the thresholds.
+
+- **Simplest path: delete the `device_if` condition.** The rule is scoped to a device by the `device_if`
+  entry in `conditions`; drop the whole `conditions` array and the manipulator applies to every pointing
+  device, following whatever mouse you plug in. The catch is that a second mouse would get remapped the
+  same way.
+- **To target one device**: replace `vendor_id` / `product_id` in the `identifiers` of `device_if`. The
+  Devices tab of Karabiner-EventViewer lists them; the same mouse over a USB receiver and over Bluetooth
+  usually reports different ids, which is why there are two entries here (`20625` and `20626`) — add one
+  per connection type you use.
+- **Moving the gesture button**: change every `pointing_button button3` to the number you want. Pressing a
+  button in EventViewer tells you whether it is `button4`, `button5` or higher; a tilting wheel is usually
+  `button6` / `button7`. Change all three places together — `from`, the middle click emitted by
+  `to_delayed_action`, and the one emitted by `to_if_alone` — or the rule will press the new button and
+  emit the old one.
+- **A mouse without a middle button** (Magic Mouse, a trackpad): switch `from` to a `key_code`, e.g. a
+  modifier or `fn`. The state machine is unchanged; click / double click / hold simply apply to a key.
+- **Re-tune the thresholds** to the new feel: a high-DPI mouse may want 180–200 ms instead of 250; a slower
+  hand wants 300. Raise the 500 ms hold if it triggers by accident. Keep **both 500s equal**, otherwise the
+  gap between them swallows clicks, and the single-click latency always equals the double-click window.
+- **Rename while you are there**: `description` and `description_notes` mention this Mi mouse. Update them
+  for the new device or you will not recognise the rule in Complex Modifications in six months.
+- If the new mouse's side buttons ship as Back / Forward, pressing them will no longer navigate once they
+  are remapped — expected, not a bug.
+
 ## How it works
 
 Karabiner-Elements has no "on release after N ms" hook and no way to know, on the first press, whether a
